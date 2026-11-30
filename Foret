@@ -1,0 +1,104 @@
+import itertools
+
+def solve_task_1():
+    # Задача 1: 5-буквенные слова из Ф, О, К, У, С.
+    # Алфавитный порядок: К, О, С, У, Ф (сортируем по алфавиту)
+    alphabet = sorted(['Ф', 'О', 'К', 'У', 'С'])
+    words = [''.join(p) for p in itertools.product(alphabet, repeat=5)]
+    
+    valid_words = []
+    for w in words:
+        # Условия: НЕ содержит 'Ф' И содержит ровно две 'У'
+        if 'Ф' not in w and w.count('У') == 2:
+            valid_words.append(w)
+            
+    # Нам нужно ПОСЛЕДНЕЕ такое слово. Находим его номер в общем списке (с 1)
+    last_word = valid_words[-1]
+    answer_index = words.index(last_word) + 1
+    print(f"Задача 1: Слово - {last_word}, Ответ - {answer_index}")
+
+def solve_task_2():
+    # Задача 2: 5-буквенные слова из С, У, М, К, А.
+    # Алфавитный порядок: А, К, М, С, У
+    alphabet = sorted(['С', 'У', 'М', 'К', 'А'])
+    words = [''.join(p) for p in itertools.product(alphabet, repeat=5)]
+    
+    # Ищем слово КУМАС. В питоне отсчет индексов с 0, поэтому +1
+    target = "КУМАС"
+    answer_index = words.index(target) + 1
+    print(f"Задача 2: Ответ - {answer_index}")
+
+def solve_task_3():
+    # Задача 3: 6-буквенные слова из Б, М, Ю, Р, Н.
+    # Алфавитный порядок: Б, М, Н, Р, Ю
+    alphabet = sorted(['Б', 'М', 'Ю', 'Р', 'Н'])
+    words = [''.join(p) for p in itertools.product(alphabet, repeat=6)]
+    
+    valid_words = []
+    for i, w in enumerate(words):
+        # Условия: 
+        # 1. Номер НЕЧЕТНЫЙ (в питоне индекс четный = номер нечетный, т.е. i % 2 == 0)
+        # 2. НЕ начинается с 'М'
+        # 3. Содержит не менее двух 'Р'
+        # 4. НЕ содержит 'Ю'
+        if (i % 2 == 0) and (not w.startswith('М')) and (w.count('Р') >= 2) and ('Ю' not in w):
+            valid_words.append((i + 1, w)) # сохраняем номер (с 1) и само слово
+            
+    # Нам нужно последнее такое слово
+    last_idx, last_word = valid_words[-1]
+    print(f"Задача 3: Слово - {last_word}, Ответ - {last_idx}")
+
+def solve_task_4():
+    # Задача 4: 5-буквенные слова из Д, Г, И, А, Ш, Э.
+    # Условия: НЕ начинается с гласной (А, И, Э), НЕ заканчивается на согласную (Д, Г, Ш).
+    # Значит: начинается с согласной (Д, Г, Ш), заканчивается на гласную (А, И, Э).
+    alphabet = ['Д', 'Г', 'И', 'А', 'Ш', 'Э']
+    
+    # Перебираем все комбинации
+    count = 0
+    for w in itertools.product(alphabet, repeat=5):
+        # Если первая буква НЕ гласная (то есть согласная) И последняя НЕ согласная (то есть гласная)
+        if w[0] not in ['А', 'И', 'Э'] and w[-1] not in ['Д', 'Г', 'Ш']:
+            count += 1
+    print(f"Задача 4: Ответ - {count}")
+
+def solve_task_5():
+    # Задача 5: 5-значные числа (первая цифра не 0).
+    # Условия: 
+    # 1. Ровно одна цифра '1'
+    # 2. Все цифры различные
+    # 3. Нет двух четных рядом (никакие две четные цифры не стоят рядом)
+    
+    # Генерируем все перестановки 5 цифр из 10 (0-9)
+    count = 0
+    for p in itertools.permutations('0123456789', 5):
+        # Первая цифра не может быть нулем
+        if p[0] == '0':
+            continue
+            
+        # Условие 1: ровно одна '1'
+        if p.count('1') != 1:
+            continue
+            
+        # Условие 3: нет двух четных рядом
+        # Четные цифры: 0, 2, 4, 6, 8
+        even_digits = {'0', '2', '4', '6', '8'}
+        has_two_even = False
+        for i in range(4):
+            if p[i] in even_digits and p[i+1] in even_digits:
+                has_two_even = True
+                break
+                
+        # Условие 2: все цифры различные (permutations гарантирует это изначально)
+        if not has_two_even:
+            count += 1
+            
+    print(f"Задача 5: Ответ - {count}")
+
+# Запуск всех функций
+print("--- Результаты ---")
+solve_task_1()
+solve_task_2()
+solve_task_3()
+solve_task_4()
+solve_task_5()
